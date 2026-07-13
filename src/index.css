@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Noto+Serif+Sinhala:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    @apply bg-temple-dark text-temple-ivory font-sans overflow-x-hidden antialiased;
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 50% 100%, rgba(44, 30, 21, 0.4) 0%, transparent 70%);
+  }
+
+  /* Custom gold scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-temple-dark;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-temple-gold/40 rounded-full transition-colors hover:bg-temple-gold/60;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sinhala tracking-wide;
+  }
+}
+
+@layer utilities {
+  /* Cinematic text gradient mimicking gold foil */
+  .text-gold-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#dfd2bc] via-[#c5a059] to-[#dfd2bc];
+    background-size: 200% auto;
+  }
+
+  /* Soft golden glow */
+  .gold-glow {
+    box-shadow: 0 0 40px 10px rgba(197, 160, 89, 0.15);
+  }
+
+  /* Ancient stone border */
+  .stone-border {
+    border-image: linear-gradient(to right, rgba(92, 84, 77, 0.2), rgba(197, 160, 89, 0.4), rgba(92, 84, 77, 0.2)) 1;
+  }
+
+  /* Custom mist effect keyframes */
+  @keyframes drift {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.1; }
+    50% { transform: translate(5%, 2%) scale(1.1); opacity: 0.25; }
+    100% { transform: translate(0, 0) scale(1); opacity: 0.1; }
+  }
+
+  .animate-mist {
+    animation: drift 20s ease-in-out infinite;
+  }
+}
