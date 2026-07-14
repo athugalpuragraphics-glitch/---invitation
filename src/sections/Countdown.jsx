@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 
 // July 29, 2026, at 08:30 AM Sri Lanka Time (UTC +5:30)
-const TARGET_DATE = new Date('2026-07-29T08:30:00+05:30').getTime()
+const TARGET_DATE = new Date('2026-07-29T17:00:00+05:30').getTime()
 
 export default function Countdown() {
   const [timeLeft, setTimeLeft] = useState({
