@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react'
-import Navbar from './components/Navbar'
 import AudioControl from './components/AudioControl'
 import LotusPetals from './components/LotusPetals'
 import TempleOpening from './sections/TempleOpening'
@@ -96,7 +95,7 @@ function App() {
     clearFadeInterval()
     audioRef.current.volume = 0
     audioRef.current.muted = isMuted
-    
+
     audioRef.current.play()
       .then(() => {
         if (isMuted) {
@@ -126,7 +125,7 @@ function App() {
   const handleOpened = () => {
     setHasOpened(true)
     handlePlayMusic() // Start audio only after the intro animation finishes
-    
+
     // Delay Navbar entrance slightly to allow camera movement to settle
     setTimeout(() => {
       setShowNavbar(true)
@@ -141,9 +140,9 @@ function App() {
     <div className="min-h-screen bg-temple-dark text-temple-ivory overflow-x-hidden selection:bg-temple-gold/30 selection:text-white relative">
       {/* Subtle Parchment Texture Overlay - ONLY on background, behind text, buttons and images */}
       {hasOpened && (
-        <div 
+        <div
           className="fixed inset-0 pointer-events-none z-0 opacity-[0.09] bg-repeat"
-          style={{ 
+          style={{
             backgroundImage: `url(${parchmentTexture})`,
             backgroundSize: '360px 360px', // Seamless tile size
             mixBlendMode: 'screen', // allows the golden highlights to softly glow over the dark base
@@ -154,11 +153,8 @@ function App() {
 
       {/* 1. Cinematic Door Opening & Loading Screen */}
       {!hasOpened && (
-        <TempleOpening onOpened={handleOpened} onPlayMusic={() => {}} />
+        <TempleOpening onOpened={handleOpened} onPlayMusic={() => { }} />
       )}
-
-      {/* 2. Global Navigation */}
-      <Navbar show={showNavbar} />
 
       {/* 3. Floating Mute / Unmute Audio Controller */}
       <AudioControl isMuted={isMuted} onToggleMute={toggleMute} show={hasOpened} />
@@ -168,7 +164,7 @@ function App() {
 
       {/* 4. Page Content (Rendered only after doors open to optimize performance) */}
       {hasOpened && (
-        <div className="pt-16 relative z-10">
+        <div className="relative z-10">
           <Hero />
           <Invitation />
           <Countdown />

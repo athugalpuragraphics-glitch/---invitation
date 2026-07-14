@@ -39,7 +39,8 @@ export default function Gallery() {
       className="relative w-full py-12 overflow-hidden bg-[#0d0907]/20 flex flex-col items-center"
     >
       {/* Self-contained CSS injection for Ken Burns effects */}
-      <style dangerouslySetInnerHTML={{__html: `
+      <style dangerouslySetInnerHTML={{
+        __html: `
         @keyframes kb-pan-1 {
           0% { transform: scale(1) translate(0, 0); }
           50% { transform: scale(1.1) translate(1%, -1%); }
@@ -62,7 +63,7 @@ export default function Gallery() {
       <div className="w-full flex overflow-hidden select-none py-6 mask-fade-edges">
         {/* Rolling Track (slides 0% to -50% forever) */}
         <div className="flex gap-0 animate-marquee hover:[animation-play-state:running] will-change-transform">
-          
+
           {/* Track 1: First copy */}
           <div className="flex gap-6 pr-6 shrink-0">
             {GALLERY_ITEMS.map((item, index) => {
@@ -83,9 +84,8 @@ export default function Gallery() {
                       alt={item.alt}
                       onError={(e) => handleImageError(e, item.fallbackSrc)}
                       loading="lazy"
-                      className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 ${
-                        isEven ? 'animate-kb-even' : 'animate-kb-odd'
-                      }`}
+                      className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 ${isEven ? 'animate-kb-even' : 'animate-kb-odd'
+                        }`}
                     />
                     {/* Subtle inner dark gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
@@ -115,9 +115,8 @@ export default function Gallery() {
                       alt={item.alt}
                       onError={(e) => handleImageError(e, item.fallbackSrc)}
                       loading="lazy"
-                      className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 ${
-                        isEven ? 'animate-kb-even' : 'animate-kb-odd'
-                      }`}
+                      className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 ${isEven ? 'animate-kb-even' : 'animate-kb-odd'
+                        }`}
                     />
                     {/* Subtle inner dark gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
@@ -131,7 +130,8 @@ export default function Gallery() {
       </div>
 
       {/* CSS-based horizontal fade masking for a premium transition on edges */}
-      <style dangerouslySetInnerHTML={{__html: `
+      <style dangerouslySetInnerHTML={{
+        __html: `
         .mask-fade-edges {
           mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
           -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
